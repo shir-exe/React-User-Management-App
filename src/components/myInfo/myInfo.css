@@ -1,0 +1,68 @@
+/* קונטיינר פנימי שמתמרכז בתוך Home */
+.myinfo-inner-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease;
+}
+
+.myinfo-title {
+  color: #00d4ff; /* תכלת כמו בניווט */
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+}
+
+.myinfo-card {
+  background: rgba(255, 255, 255, 0.05); /* רקע כהה ושקוף מעט */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2); /* מסגרת תכלת עדינה */
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.myinfo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-direction: row; /* שיניתי לכיוון רגיל כי ה-Home כבר ב-RTL */
+}
+
+.myinfo-item:last-child {
+  border-bottom: none;
+}
+
+.myinfo-label {
+  color: #00d4ff; /* לייבל בתכלת */
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.myinfo-value {
+  color: #ffffff; /* ערך בלבן */
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+/* אנימציה קטנה לכניסה של העמוד */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* התאמה לניידים */
+@media (max-width: 480px) {
+  .myinfo-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .myinfo-value {
+    text-align: right;
+    width: 100%;
+  }
+}

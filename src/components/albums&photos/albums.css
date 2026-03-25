@@ -1,0 +1,355 @@
+/* מיכל האלבומים הראשי */
+.albums-container {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #121212; /* רקע כהה עמוק */
+    min-height: 100vh;
+}
+
+/* כרטיס אלבום */
+.album-card {
+    background: #1e1e1e;
+    border-radius: 12px;
+    border: 1px solid #333;
+    /* הסרנו את ה-overflow: hidden כדי שהתפריט יצוף החוצה! */
+    transition: transform 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.album-main-row {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+    color: white;
+}
+
+.album-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #00d4ff;
+    flex-grow: 1;
+}
+
+.album-id-area {
+    color: #666;
+    font-size: 0.8rem;
+    background: #2a2a2a;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* רשת התמונות בתוך האלבום */
+.my-photo-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background: #181818;
+    border-top: 1px solid #333;
+}
+
+/* כרטיס תמונה בודד */
+.photo-card {
+    position: relative; /* חשוב למיקום התפריט על התמונה */
+    background: #252525;
+    border-radius: 10px;
+    overflow: visible; /* חשוב לתפריט */
+    transition: hover 0.3s;
+}
+
+.photo-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    border: 1px solid #444;
+}
+
+/* עיצוב התפריט (השלוש נקודות) על התמונה */
+.photo-card .menu-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+}
+
+.three-dots-btn {
+    background: rgba(0, 0, 0, 0.5); /* רקע שחור שקוף */
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.7); /* מסגרת לבנה עדינה */
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    backdrop-filter: blur(4px); /* אפקט זכוכית */
+}
+
+.three-dots-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: black;
+}
+
+/* תפריט הדרופדאון */
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    min-width: 130px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.dropdown-menu button {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    background: none;
+    text-align: right;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #333;
+}
+
+.dropdown-menu button:hover {
+    background: #f0f0f0;
+}
+
+.dropdown-menu button.delete-opt {
+    color: #ff4d4d;
+}
+
+/* כותרת תחת התמונה */
+.photo-info {
+    padding: 10px;
+    text-align: center;
+}
+
+.photo-title-text {
+    color: #bbb;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* כפתור הוספת תמונה */
+#addAlbum-btn,#add-btn {
+    background: linear-gradient(45deg, #00d4ff, #0055ff);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+#addAlbum-btn,#add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+}
+
+/* עיצוב המודאל (EditModal) */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.modal-card {
+    background: #252525 !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    border-radius: 15px !important;
+    padding: 25px !important;
+}
+
+.modern-input {
+    background: #1a1a1a !important;
+    border: 1px solid #444 !important;
+    color: white !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+    margin-bottom: 15px !important;
+    width: 100%;
+}
+
+.btn-save {
+    background: #00d4ff !important;
+    color: black !important;
+    font-weight: bold !important;
+}
+
+.btn-cancel {
+    background: #333 !important;
+    color: white !important;
+}
+/* הגבלת הרוחב של המיכל הראשי כדי שלא יהיה רחב מדי */
+.albums-container {
+    max-width: 900px; /* הופך את כל התצוגה ליותר צרה ומרכזית */
+    margin: 0 auto;   /* ממרכז את המיכל במסך */
+    padding: 20px;
+}
+
+/* עיצוב החץ בצבע תכלת */
+.arrow-btn {
+    color: #00d4ff !important; /* צבע תכלת לחץ */
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.2);
+}
+
+/* עיצוב ה-ID בצבע תכלת ומראה נקי יותר */
+.album-id-area {
+    color: #00d4ff !important; /* צבע תכלת לטקסט ID */
+    font-weight: 500;
+    background: rgba(0, 212, 255, 0.1); /* רקע תכלת עדין מאוד מסביב */
+    padding: 3px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+/* שיפור הריווח בשורה הראשית כדי ששום דבר לא ייחתך */
+.album-main-row {
+    justify-content: space-between; /* דואג שהחץ, הכותרת וה-ID יתחלקו יפה ברוחב */
+    padding: 15px 25px;
+    gap: 15px;
+}
+
+/* הפיכת הכותרת לקצת יותר בולטת */
+.album-title {
+    flex: 1; /* נותן לכותרת את רוב המקום באמצע */
+    text-align: right;
+    margin-right: 10px;
+}
+
+/* כדי שגם בפוסטים ה-ID יהיה תכלת */
+.post-id-area {
+    color: #00d4ff !important;
+    font-weight: bold;
+}
+.search-btn {
+  position: fixed;
+  bottom: 40px;
+  left: 220px;
+  background: #007bff;
+  color: white;
+  border: none !important;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+  cursor: pointer;
+  z-index: 1000;
+  width: auto;
+  min-width: 120px;
+}
+.addAlbum-btn {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  background: #cc0000;
+  color: white;
+  border: none !important;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(204, 0, 0, 0.4);
+  cursor: pointer;
+  z-index: 1000;
+  width: auto;
+  min-width: 160px;
+}
+.load-more-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.load-more-btn {
+    padding: 10px 25px;
+    background-color: #00d4ff;
+    color: #000;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+/* מבטיח שהקונטיינר הראשי יוכל להתרחב */
+.albums-container {
+    width: 100%;
+    max-width: 900px; /* רוחב יפה, לא רחב מדי ולא צר מדי */
+    margin: 0 auto;   /* מרכז את הכל */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* מוודא שרשימת האלבומים תופסת את כל הרוחב של הקונטיינר */
+.my-album-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* מוודא שכל כרטיס אלבום נפתח לרוחב המלא של הרשימה */
+.album-card {
+    width: 100%;
+    background-color: #ffffff; /* או הצבע שקבעת */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+/* הודעת "אין אלבומים/תמונות להצגה" */
+.no-data {
+    color: #ffffff;           /* צבע לבן */
+    text-align: center;       /* מרכז את הטקסט */
+    font-size: 1.2rem;        /* מגדיל מעט את הכתב */
+    padding: 20px;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* הוספת צל קטן כדי שיבלוט על רקעים בהירים */
+}
+
+.error-msg {
+    color: red;
+    text-align: center;
+    padding: 10px;
+}
+
+.not-found-msg {
+    color: red;
+    text-align: center;
+    padding: 10px;
+    font-size: 1.1rem;
+}
+
+.no-albums-msg {
+    color: white;
+    text-align: center;
+    padding: 20px;
+}

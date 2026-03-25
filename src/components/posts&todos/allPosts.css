@@ -1,0 +1,164 @@
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; 
+  background-color: #000; /* רקע שחור מסביב */
+}
+
+.shorts-main-container {
+  background: #000;
+  /* height: 100vh; */
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shorts-scroll-area {
+  height: 100vh;
+  width: 100%;
+  max-width: 450px; /* רוחב של טלפון */
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory; /* גלילה מגנטית */
+  scrollbar-width: none; /* הסתרת סרגל גלילה */
+}
+
+.shorts-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* כל פוסט בודד */
+.post-screen {
+  height: 80vh; /* גובה קטן יותר כדי שיהיה רווח */
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px; /* רווח עליון ותחתון */
+  box-sizing: border-box;
+}
+
+/* המסגרת של הפוסט (האפורה) */
+.post-glass-frame {
+  background: #1e1e1e; /* רקע אפור כהה לפוסט */
+  width: 100%;
+  height: 75vh; /* גובה קטן יותר */
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  box-sizing: border-box;
+  border: 1px solid #333;
+  color: white;
+}
+
+/* תוכן הטקסט */
+.post-main-content {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.post-fancy-title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.post-divider {
+  width: 40px;
+  height: 3px;
+  background: #007bff;
+  margin: 0 auto 20px;
+}
+
+.post-fancy-body {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+/* כפתורי פעולה - עכשיו הם בתוך הפוסט בצד שמאל */
+.post-side-actions {
+  position: absolute;
+  left: 15px; /* שיניתי לשמאל כדי שלא ייחתך */
+  bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 10;
+}
+
+.action-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.bubble-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1); /* כפתור שקוף למחצה */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: white;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bubble-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* מידע למטה */
+.post-footer-info {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+.user-tag {
+  font-weight: bold;
+  color: #fff;
+  background: #007bff;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+}
+
+/* מגירת תגובות */
+.modal-drawer {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  color: #000; /* טקסט שחור בתוך התגובות */
+}
+
+.load-more-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  cursor: pointer;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.load-more-wrapper{
+    display: flex;
+    height: 15vh; /* גובה שמשלים את הפוסט ל-100vh */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}

@@ -1,0 +1,835 @@
+html, body {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+.posts-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  direction: rtl;
+  /* השינוי שמאפשר גלילה: */
+  display: block; 
+  min-height: 100vh;
+}
+
+.my-posts-list { 
+  flex: 1; 
+  max-width: 600px; 
+  margin: 0 auto; 
+}
+
+/* --- 2. כרטיס פוסט --- */
+.post-card {
+  background: white;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: visible; 
+  position: relative;
+}
+
+.post-main-row {
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  gap: 15px;
+}
+
+/* הגדלת הכפתורים (ענן/חץ וכו') וביטול מסגרת */
+.right-controls { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+}
+
+.right-controls button, .three-dots-btn, .icon-btn {
+  font-size: 1.8rem !important; /* הגדלה משמעותית */
+  border: none !important;      /* ביטול מסגרת */
+  background: none !important;
+  outline: none !important;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.title-area { flex: 1; cursor: pointer; }
+.post-title { font-size: 1.1rem; color: #333; }
+
+.post-body-expanded {
+  padding: 15px 20px;
+  border-top: 1px solid #f0f0f0;
+  color: #555;
+  line-height: 1.6;
+  white-space: pre-wrap; 
+  word-wrap: break-word;
+}
+
+/* --- 3. תפריט 3 נקודות --- */
+.menu-container { position: relative; }
+
+.dropdown-menu {
+  position: absolute;
+  left: 0; 
+  top: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 1000;
+  width: 130px;
+  border: 1px solid #eee;
+  overflow: hidden;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 12px;
+  border: none !important;
+  background: none;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.dropdown-menu button:hover { background: #f8f9fa; }
+.delete-opt { color: #dc3545 !important; border-top: 1px solid #f5f5f5 !important; }
+
+/* --- 4. פאנל תגובות (העיצוב המקורי שלך - ללא שינוי) --- */
+.comments-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 100vh;
+  background: #fff;
+  z-index: 4000;
+  box-shadow: 5px 0 30px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+.comments-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+}
+
+.comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.comment-avatar {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* --- 5. מודאלים (העיצוב המקורי שלך - ללא שינוי) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+.modal-card {
+  background: white;
+  width: 550px;
+  max-width: 90%;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+.modern-input, .modern-textarea {  
+  width: 100%;
+  padding: 18px;
+  border: 2px solid #f0f0f0;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  font-size: 1.1rem;
+  background: #f9f9f9;
+}
+
+.btn-save {
+  background: #007bff;
+  color: white;
+  padding: 14px 45px;
+  border-radius: 14px;
+  font-weight: bold;
+  border: none !important;
+  font-size: 1.1rem;
+}
+
+.btn-cancel {
+  background: #eee;
+  padding: 14px 30px;
+  border-radius: 14px;
+  border: none !important;
+  color: #666;
+}
+
+/* --- 6. כפתור הוספה (העיצוב המקורי שלך) --- */
+#addPost-btn {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  background: #cc0000;
+  color: white;
+  border: none !important;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(204, 0, 0, 0.4);
+  cursor: pointer;
+  z-index: 1000;
+  width: auto;
+  min-width: 160px;
+}
+
+/* --- 7. כפתור חיפוש --- */
+#search-btn {
+  position: fixed;
+  bottom: 40px;
+  left: 220px;
+  background: #007bff;
+  color: white;
+  border: none !important;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+  cursor: pointer;
+  z-index: 1000;
+  width: auto;
+  min-width: 120px;
+}
+
+/* --- 8. מודאל חיפוש --- */
+.search-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 5000;
+  padding-top: 100px;
+}
+
+.header-search-modal {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  direction: rtl;
+}
+
+.select-search {
+  padding: 12px 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.input-search-modal {
+  padding: 12px 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.btn-search-modal {
+  padding: 12px 20px;
+  border: none !important;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-search-modal:first-of-type {
+  background: #eee;
+  color: #666;
+}
+
+.btn-search-modal:last-of-type {
+  background: #007bff;
+  color: white;
+}
+
+.results-container {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.search-result-item {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-result-item:hover {
+  background: #f8f9fa;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.no-results {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+}
+/* --- מסגרת המודאל (משותף להכל) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* רקע כהה */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 450px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  direction: rtl;
+}
+
+/* --- תוכן המודאל --- */
+.modal-header h2 {
+  margin: 0 0 20px 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+/* אינפוטים - יעבדו גם בפוסטים וגם בטודוס */
+.modern-input, .modern-textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  box-sizing: border-box; /* מונע מהאינפוט לצאת מהקווים */
+}
+
+.modern-textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* --- כפתורי המודאל --- */
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cancel {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* --- תפריט ה-3 נקודות (Action Menu) --- */
+.menu-container {
+  position: relative;
+}
+
+.three-dots-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  z-index: 50;
+  min-width: 110px;
+  border: 1px solid #eee;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: none;
+  text-align: right;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown-menu button:hover {
+  background: #f8f9fa;
+}
+
+.delete-opt {
+  color: red !important;
+}
+/* משימה שבוצעה - טקסט מחוק וקצת שקוף */
+.completed-task {
+  text-decoration: line-through;
+  opacity: 0.5;
+  color: #888 !important;
+}
+
+/* התאמה קטנה לצ'קבוקס בתוך המודאל */
+.modal-body label {
+  font-size: 1rem;
+  color: #333;
+}
+/* תיקון פונטים לכפתורי המודאל - שיהיו זהים לחלוטין במבנה */
+.btn-save, .btn-cancel {
+    font-family: inherit !important; /* אותו פונט בדיוק */
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+/* החזרת הצבעים המקוריים */
+.btn-save { background-color: #28a745; color: white; }
+.btn-cancel { background-color: #dc3545; color: white; } /* אדום כמו שביקשת */
+
+/* הצגת ה-ID בצד שמאל של הכרטיס */
+.post-id-area {
+    margin-left: auto; /* דוחף את זה שמאלה */
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: bold;
+    direction: ltr; /* שייכתב ID: 15 */
+}
+
+/* הפתרון לבעיית החיפוש - שכל מה שנפתח בתוך החיפוש יהיה מעל הרקע השחור */
+.search-modal {
+    z-index: 2000; /* הרקע השחור */
+}
+
+.dropdown-menu {
+    z-index: 3000 !important; /* התפריט חייב להיות מעל הכל */
+    background: white !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+}
+
+.comments-sidebar, .modal-overlay {
+    z-index: 4000 !important; /* המודאלים של עריכה ותגובות הכי למעלה */
+}
+
+/* תיקון קטן לאזור הכותרת כדי שה-ID לא יפריע */
+.title-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+.post-id-area {
+    margin-right: auto; 
+    background: #f1f3f5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #495057;
+    font-weight: bold;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    right: 0; /* נצמד לימין כדי שלא יברח שמאלה */
+    left: auto;
+    background: white !important;
+    z-index: 5000 !important;
+}
+
+.no-results-msg {
+    text-align: center;
+    color: white;
+    padding: 40px;
+}
+/* --- תיקון לתפריט ה-3 נקודות בחיפוש --- */
+.search-modal .results-container {
+    overflow: visible !important; /* מאפשר לתפריט לצאת מגבולות השורה */
+}
+
+.search-modal .post-card {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* הפיכת כיוון פתיחת התפריט - שיפתח תמיד ימינה */
+.dropdown-menu {
+    position: absolute;
+    top: 100%; /* מתחת לכפתור */
+    left: 0;   /* נצמד לצד ימין של הכפתור כדי שיפתח פנימה */
+    right: auto;
+    background: white !important;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    z-index: 9999 !important; /* מעל הכל */
+    min-width: 120px;
+}
+
+/* --- עיצוב הודעת "אין תוצאות" --- */
+.no-results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.no-results-text {
+    color: #ff4d4d; /* אדום בולט */
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+}
+
+.no-results-subtext {
+    color: white;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+/* יישור ה-ID לצד ימין */
+.post-id-area {
+    margin-left: auto; /* דוחף הכל שמאלה */
+    background: #eee;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    color: #555;
+}
+/* --- תיקון גלילה גלובלי --- */
+html, body {
+  overflow-y: auto !important; /* מאפשר גלילה של הדף */
+  height: auto !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- תיקון מודאל החיפוש --- */
+.search-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* גובה מסך מלא */
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5000;
+  padding: 40px 20px;
+  overflow-y: auto; /* מאפשר גלילה אם כל המודאל ארוך מדי */
+}
+
+/* --- תיקון מיכל התוצאות (כאן קרתה החסימה) --- */
+.results-container {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 650px;
+  width: 100%;
+  /* במקום max-height קבוע, נאפשר לו לגדול או לגלול פנימית */
+  max-height: 70vh; 
+  overflow-y: auto; /* מאפשר גלילה פנימית של התוצאות */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  margin-bottom: 50px; /* רווח מהקצה התחתון */
+}
+
+/* עיצוב פס הגלילה בתוך התוצאות שיהיה יפה */
+.results-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.results-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* --- הבטחת גלילה ברשימה הראשית --- */
+.posts-container {
+  min-height: 100vh;
+  display: block;
+  overflow: visible;
+  padding-bottom: 100px; /* רווח כדי שהכפתורים הצפים לא יסתירו משימות */
+}
+
+/* תיקון קטן ל-header של החיפוש שלא יעלם בגלילה */
+.header-search-modal {
+  position: sticky;
+  top: 0;
+  z-index: 5001;
+  flex-shrink: 0; /* מונע ממנו להתכווץ */
+}
+/* --- תיקון מודאל חיפוש מושלם --- */
+.search-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* כהה יותר למראה יוקרתי */
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5000;
+    padding: 20px;
+    /* כאן הסוד: מאפשרים למודאל עצמו להיגלל אם התוכן ארוך */
+    overflow-y: auto; 
+    box-sizing: border-box;
+}
+
+.header-search-modal {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+    position: sticky; /* נשאר למעלה בזמן שגוללים תוצאות */
+    top: 0;
+    z-index: 5001;
+    width: fit-content;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.results-container {
+    width: 100%;
+    max-width: 700px;
+    /* ביטול גובה מקסימלי חוסם - נותנים לכרטיסים להיפרס */
+    height: auto;
+    margin-bottom: 50px; /* מבטיח שלא יחתך בתחתית */
+}
+
+.search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 40px; /* מרווח ביטחון למטה */
+}
+
+/* ביטול הגלילה הפנימית שחסמה אותך */
+.results-container, .search-results-list {
+    overflow: visible !important; 
+}
+
+/* עיצוב פס גלילה יפה למודאל (בדפדפני Chrome/Edge) */
+.search-modal::-webkit-scrollbar {
+    width: 10px;
+}
+.search-modal::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+.search-modal::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 10px;
+}
+.posts-container{
+  width: 100%;
+    max-width: 900px; /* רוחב יפה, לא רחב מדי ולא צר מדי */
+    margin: 0 auto;   /* מרכז את הכל */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+     background: #000;
+}
+.top-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.top-actions .select-search {
+  padding: 12px 15px;
+  border: 2px solid #f0f0f0;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-sort {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.btn-sort:hover {
+  background: #0056b3;
+  transform: translateY(-1px);}
+  /* אם זה כפתור עם שלוש נקודות טקסטואליות */
+.action-menu-btn, .dots-icon {
+    color: #000000 !important; /* צבע שחור */
+    opacity: 1 !important;     /* ביטול שקיפות אם קיימת */
+}
+
+/* אם הנקודות הן חלק מ-SVG */
+.action-menu-btn svg {
+    fill: #000000 !important;
+}
+/* באנר שגיאה */
+.error-banner {
+    color: red;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* סידור אזור המיון */
+.sort-wrapper {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.sort-select {
+    width: 140px;
+    margin-left: 5px;
+}
+
+/* הודעת "אין משימות" */
+.no-data-msg {
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* כפתור סגירה אדום בחיפוש */
+.btn-close-search {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-close-search:hover {
+    background-color: #cc0000;
+}
+
+/* כפתור הבועה של הסטטוס */
+.status-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* עיצוב למשימה שהושלמה (קו חוצה) */
+.completed-task {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.not-found-msg {
+  color: red;
+  text-align: center;
+  padding: 10px;
+  font-size: 1.1rem;
+}
+
+.no-data-msg {
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
